@@ -1,0 +1,32 @@
+groups:
+  - name: nvda_market_intelligence
+    rules:
+      - alert: NVDADriftDetected
+        expr: nvda_drift_detected == 1
+        for: 10s
+        labels:
+          severity: warning
+          service: nvda-api
+        annotations:
+          summary: "NVDA feature or performance drift detected"
+          description: "nvda_drift_detected has been 1 for at least 10s; automatic retraining triggered."
+
+      - alert: NVDADataValidationFailure
+        expr: increase(nvda_data_validation_failures_total[5m]) > 0
+        for: 0s
+        labels:
+          severity: critical
+          service: nvda-api
+        annotations:
+          summary: "NVDA OHLCV data validation failure"
+          description: "One or more malformed market snapshots failed Section 4 validation in the last 5m."
+
+      - alert: NVDASubmissionFailure
+        expr: increase(nvda_submission_failures_total[5m]) > 0
+        for: 0s
+        labels:
+          severity: critical
+          service: nvda-api
+        annotations:
+          summary: "NVDA prediction submission failure"
+          description: "One or more prediction POST attempts failed in the last 5m."
