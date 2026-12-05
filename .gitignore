@@ -25,7 +25,7 @@ mlruns/
 mlartifacts/
 *.db
 *.sqlite
-evidence/
+evidence/*
 !evidence/.gitkeep
 !evidence/model_manifest.json
 !evidence/dvc_versions.json

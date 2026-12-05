@@ -1,0 +1,12 @@
+{
+  "snapshots": [
+    {
+      "version": "v1",
+      "rows": 1233,
+      "min_date": "2013-02-08",
+      "max_date": "2017-12-29",
+      "sha256": "2551f6e59e01ffc5e42d5e3eb0e47ec405fc824c00f378c5b78db0a4e81f53ed",
+      "dvc_md5": "38256f53edbbc97dfe02fcecea934573"
+    }
+  ]
+}
