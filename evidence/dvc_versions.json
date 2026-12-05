@@ -7,6 +7,14 @@
       "max_date": "2017-12-29",
       "sha256": "2551f6e59e01ffc5e42d5e3eb0e47ec405fc824c00f378c5b78db0a4e81f53ed",
       "dvc_md5": "38256f53edbbc97dfe02fcecea934573"
+    },
+    {
+      "version": "v2",
+      "rows": 1259,
+      "min_date": "2013-02-08",
+      "max_date": "2018-02-07",
+      "sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48",
+      "dvc_md5": "42b763422347afac23e5491c4f9b03a7"
     }
   ]
 }
