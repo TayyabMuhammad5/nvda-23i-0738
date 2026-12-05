@@ -20,7 +20,7 @@ COPY src/ ./src/
 COPY scripts/ ./scripts/
 COPY tests/ ./tests/
 COPY data/nvda.csv /data/nvda.csv
-COPY evidence/models/ /app/bootstrap_models/
+COPY bootstrap_models/ /app/bootstrap_models/
 
 RUN chmod +x /app/scripts/docker-entrypoint.sh \
     && mkdir -p /evidence /tmp/evidence \

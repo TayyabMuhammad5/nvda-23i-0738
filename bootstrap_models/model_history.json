@@ -1,0 +1,21 @@
+[
+  {
+    "model_version": "nvda-v1",
+    "model_family": "logreg",
+    "model_path": "evidence/models/nvda-v1.joblib",
+    "model_sha256": "d47b10e0bc2d56ad3e8d139cc46a3c3816a96675230aef5b544bb463cb219bd7",
+    "trained_through": "2018-02-06",
+    "data_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8",
+    "dvc_rev": "v2",
+    "mlflow_run_id": "cb999f01d5194c828abbcc91dda3066d",
+    "metrics": {
+      "accuracy": 0.52741,
+      "balanced_accuracy": 0.507313,
+      "brier_score": 0.255991,
+      "baseline_brier": 0.251675,
+      "roc_auc": 0.503404,
+      "n_eval_samples": 1058.0
+    },
+    "promoted_at_utc": "2026-12-05T06:12:28Z"
+  }
+]
