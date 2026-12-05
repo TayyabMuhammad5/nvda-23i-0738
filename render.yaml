@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nvda-23i-0738
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ROLL_NO
+        value: 23i-0738
+      - key: DATA_MODE
+        value: offline
+      - key: DATASET_PATH
+        value: /data/nvda.csv
+      - key: EVIDENCE_PATH
+        value: /evidence
+      - key: POLL_SECONDS
+        value: "5"
+      - key: BARS_LIMIT
+        value: "750"

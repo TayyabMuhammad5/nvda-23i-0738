@@ -1,9 +1,3 @@
----
-title: NVDA Market Intelligence
-sdk: docker
-app_port: 8000
----
-
 # NVDA Market Intelligence (`nvda-23i-0738`)
 
 Automated, auditable MLOps service predicting daily NVDA closing direction (`P(close_{t+1} > close_t | info <= t)`).
@@ -37,14 +31,16 @@ Automated, auditable MLOps service predicting daily NVDA closing direction (`P(c
 ## Commercial Limitations
 This is a simulated research signal service, not order execution or financial advice. Daily stock direction has high irreducible noise; outputs include calibrated probabilities and explicit abstentions (`INVALID_DATA`, `INSUFFICIENT_DATA`, `MODEL_UNAVAILABLE`, `DRIFT_UNSAFE`) rather than guaranteed returns.
 
-## Cloud Deployment (Hugging Face Spaces)
-This repository is configured with a Docker SDK Space header (`app_port: 8000`) and non-root writable `/evidence` storage.
-- **Recommended Space Variables / Secrets:**
+## Cloud Deployment (Render)
+This repository is configured for **Render (Free Docker Web Service)** via `Dockerfile` and `render.yaml`:
+- **Dynamic Port:** `uvicorn` binds to `${PORT:-8000}` (Render's `$PORT` or default `8000` in Docker Compose).
+- **Environment Variables / Secrets:** Set in Render Dashboard (or `render.yaml` defaults):
   - `ROLL_NO=23i-0738`
-  - `DATA_MODE=offline` (switch to `replay` to activate live central polling without code changes)
+  - `DATA_MODE=offline` (switch to `replay` during live evaluation without code changes)
   - `DATASET_PATH=/data/nvda.csv`
   - `EVIDENCE_PATH=/evidence`
   - `POLL_SECONDS=5`
   - `BARS_LIMIT=750`
   - Optional secrets for replay/alerting: `MARKET_API_URL`, `MARKET_API_TOKEN`, `SESSION_ID`, `SLACK_WEBHOOK_URL`
+- **Keep-Alive:** Render Free tier spins down after 15 minutes of inactivity. Use `.github/workflows/keep-alive.yml` (set repository variable `RENDER_HEALTH_URL` to `https://<your-service>.onrender.com/health`) or UptimeRobot to ping `/health` every 10 minutes.
 - In `DATA_MODE=offline`, startup automatically seeds one valid schema v1.0 prediction from `/data/nvda.csv` so `/health`, `/ready`, `/prediction/latest`, `/metrics`, and `/agent/status` all return HTTP 200 immediately.
