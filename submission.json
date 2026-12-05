@@ -1,6 +1,7 @@
 {
   "roll_no": "23i-0738",
   "repo_url": "https://github.com/TayyabMuhammad5/nvda-23i-0738",
+  "deployed_url": "https://nvda-23i-0738.onrender.com",
   "plan_path": "PLAN.md",
   "compose_path": "compose.yaml",
   "test_command": "make test",
