@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Environment & secrets
+.env
+*.secret
+*.key
+
+# Raw multi-stock archive & Windows NTFS zone metadata
+data/all_stocks_5yr.csv
+*:Zone.Identifier
+
+# DVC tracked data (tracked via .dvc pointer files)
+/data/nvda.csv
+
+# Runtime / local state / MLflow / evidence / logs
+mlruns/
+mlartifacts/
+*.db
+*.sqlite
+evidence/
+!evidence/.gitkeep
+!evidence/model_manifest.json
+!evidence/dvc_versions.json
+logs/
+.DS_Store
