@@ -89,6 +89,8 @@ class OperationalAgent:
                 return False
             model_path = Path(manifest["model_path"])
             if not model_path.exists():
+                model_path = self.settings.model_dir / model_path.name
+            if not model_path.exists():
                 self.ready = False
                 return False
             self.model_bundle = joblib.load(model_path)
