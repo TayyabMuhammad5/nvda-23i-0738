@@ -29,5 +29,6 @@ evidence/*
 !evidence/.gitkeep
 !evidence/model_manifest.json
 !evidence/dvc_versions.json
+!evidence/slack_alert_evidence.json
 logs/
 .DS_Store

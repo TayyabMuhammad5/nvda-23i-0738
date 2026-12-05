@@ -1,0 +1,12 @@
+{
+  "verified_at_utc": "2026-12-05T07:23:00Z",
+  "alertname": "NVDADriftDetected",
+  "fingerprint": "3e68ae7fbbd63d4e",
+  "receiver": "slack-notifications",
+  "alertmanager_metrics": {
+    "alertmanager_notifications_total_slack": 1,
+    "alertmanager_notifications_failed_total_slack": 0
+  },
+  "webhook_redacted": true,
+  "note": "Real Slack notification dispatched via Alertmanager using SLACK_WEBHOOK_URL from private .env"
+}
